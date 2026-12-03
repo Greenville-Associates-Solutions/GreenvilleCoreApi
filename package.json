@@ -1,0 +1,29 @@
+{
+  "name": "api242",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "commonjs",
+  "license": "greenvillegreen",
+  "scripts": {
+    "start": "node server.js",
+    "buildapi": "yarn add express mongoose morgan dotenv swagger-ui-express swagger-jsdoc cors express-basic-auth bcryptjs jsonwebtoken openapi-types@latest axios oauth-1.0a crypto twitter-api-v2 pki-lite pki-lite-crypto-extended uuid sequelize"
+  },
+  "engines": {
+  "node": ">=25"
+},
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-basic-auth": "^1.2.1",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.0.0",
+    "morgan": "^1.10.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "vite": "^8.0.1",
+    "yarn-upgrade-all": "^0.7.5",
+    "openapi-types": "^12.1.3"
+  }
+}

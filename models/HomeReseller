@@ -1,0 +1,46 @@
+const mongoose = require('mongoose');
+
+const FloorPlanSchema = new mongoose.Schema({
+  bedrooms: { type: Number, required: true },
+  bathrooms: { type: Number, required: true },
+  squareFeet: { type: Number, required: true },
+  layoutDescription: { type: String },
+  images: [{ type: String }] // URLs to floor plan images
+});
+
+const AddressSchema = new mongoose.Schema({
+  Id: { type: Number, required: true },
+  street: { type: String, required: true },
+  address2: { type: String, required: false },
+  unit: { type: String },
+  city: { type: String, required: true },
+  state: { type: String, required: true },
+  zipCode: { type: String, required: true },
+  coordinates: {
+    lat: { type: Number },
+    lng: { type: Number }
+  }
+});
+
+const HomeResellerSchema = new mongoose.Schema({
+  userid: { type: String, required: true },
+  username: { type: String, required: false },
+  resellerName: { type: String, required: true },
+  contactEmail: { type: String, required: true },
+  contactPhone: { type: String },
+  address: { type: AddressSchema, required: true },
+  floorPlan: { type: FloorPlanSchema, required: true },
+  yearBuilt: { type: Number },
+  yearLastSold: { type: Number, required: false },
+  lotSizeSqFt: { type: Number },
+  propertyType: { type: String, enum: ['single-family', 'townhome', 'condo', 'multi-family'] },
+  appraisedvalue: { type: Number, required: false },
+  appraiser: { type: String, required: false },
+  price: { type: Number, required: true },
+  status: { type: String, enum: ['available', 'pending', 'sold'], default: 'available' },
+  description: { type: String, required: false },
+  images: [{ type: String }], // URLs to property photos
+  createdAt: { type: Date, default: Date.now }
+});
+
+module.exports = mongoose.model('HomeReseller', HomeResellerSchema);
