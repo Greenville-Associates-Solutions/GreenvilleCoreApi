@@ -139,3 +139,65 @@ router.delete(secure("/:id"), fusionAuth, controller.remove);
 credentialHint(router, GROUP, "DELETE", "/:id");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /api/databasetables:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/databasetables/discover:
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/databasetables/discovery:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/databasetables/{id}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   put:
+ *     summary: "PUT credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   delete:
+ *     summary: "DELETE credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

@@ -58,3 +58,37 @@ router.get(secure("/run/:id"), fusionAuth, controller.run);
 credentialHint(router, GROUP, "GET", "/run/:id");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /audit/azurenetworking/dump:
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /audit/azurenetworking/latest:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /audit/azurenetworking/history:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /audit/azurenetworking/run/{id}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

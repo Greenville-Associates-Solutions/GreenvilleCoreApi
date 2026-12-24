@@ -54,6 +54,11 @@ const GROUP = "/api/auditcatalogue";
  *     parameters: [{ in: path, name: severity, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
  *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  * /api/auditcatalogue/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get catalogue entries by ID
+ *     tags: [AuditCatalogue]
+ *     parameters: [$ref: '#/components/parameters/MongoId', $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: Matching catalogue entry as a one-item array, or an empty array }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  *   put:
  *     summary: Update a catalogue entry (port of IAuditCatalogueService11.Update11)
  *     tags: [AuditCatalogue]
@@ -84,3 +89,78 @@ router.delete(secure("/:id"), fusionAuth, controller.remove);
 credentialHint(router, GROUP, "DELETE", "/:id");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /api/auditcatalogue:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/auditcatalogue/active:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/auditcatalogue/category/{category}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: category
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/auditcatalogue/severity/{severity}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: severity
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/auditcatalogue/{id}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   put:
+ *     summary: "PUT credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   delete:
+ *     summary: "DELETE credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

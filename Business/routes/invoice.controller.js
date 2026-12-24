@@ -80,3 +80,60 @@ router.delete(secure("/:id"), fusionAuth, controller.remove);
 credentialHint(router, GROUP, "DELETE", "/:id");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /api/invoice:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/invoice/customer/{key}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: key
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/invoice/generate:
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/invoice/{id}/pdf:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/invoice/{id}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   delete:
+ *     summary: "DELETE credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

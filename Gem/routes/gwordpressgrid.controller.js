@@ -25,3 +25,14 @@ router.post(secure("/"), fusionAuth, controller.submitGridData);
 credentialHint(router, GROUP, "POST", "/");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /WordPressGrid:
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

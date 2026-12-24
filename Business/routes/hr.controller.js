@@ -87,3 +87,72 @@ router.put(secure("/:id"), fusionAuth, controller.update);
 credentialHint(router, GROUP, "PUT", "/:id");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /api/hr/diagnostic:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/hr:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/hr/user/{employeeUsername}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: employeeUsername
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/hr/table:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/hr/table/{id}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/hr/whoami:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/hr/{id}:
+ *   put:
+ *     summary: "PUT credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

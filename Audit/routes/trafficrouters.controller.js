@@ -40,7 +40,7 @@ router.param("hostId", objectIdParam);
  *   post:
  *     summary: Point an API host at this router (port of ITrafficRouterService24.AssignHost24)
  *     tags: [TrafficRouters]
- *     parameters: [$ref: '#/components/parameters/MongoId', { in: path, name: hostId, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     parameters: [{ in: path, name: routerId, required: true, schema: { type: string } }, { in: path, name: hostId, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
  *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  * /api/trafficrouters/removehost/{hostId}/{apiusername}/{apipassword}/{token}:
  *   post:
@@ -52,7 +52,7 @@ router.param("hostId", objectIdParam);
  *   get:
  *     summary: API hosts pointed at this router (port of ITrafficRouterService24.GetApiHosts24)
  *     tags: [TrafficRouters]
- *     parameters: [$ref: '#/components/parameters/MongoId', $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     parameters: [{ in: path, name: routerId, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
  *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  * /api/trafficrouters/{id}/hosts/{apiusername}/{apipassword}/{token}:
  *   get:

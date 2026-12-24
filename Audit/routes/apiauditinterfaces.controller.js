@@ -49,6 +49,11 @@ const GROUP = "/api/ApiInterfacesAudit";
  *     parameters: [{ in: path, name: interfaceName, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
  *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  * /api/ApiInterfacesAudit/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get interface audit rows by ID
+ *     tags: [ApiInterfacesAudit]
+ *     parameters: [$ref: '#/components/parameters/MongoId', $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: Matching rows as a one-item array, or an empty array }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  *   put:
  *     summary: Update an interface audit row (port of IApiInterfacesAuditService15.Update15)
  *     tags: [ApiInterfacesAudit]
@@ -77,3 +82,71 @@ router.delete(secure("/:id"), fusionAuth, controller.remove);
 credentialHint(router, GROUP, "DELETE", "/:id");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /api/ApiInterfacesAudit:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/ApiInterfacesAudit/audit/{apiAuditId}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: apiAuditId
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/ApiInterfacesAudit/interface/{interfaceName}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: interfaceName
+ *         required: true
+ *         schema:
+ *           type: string
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/ApiInterfacesAudit/{id}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   put:
+ *     summary: "PUT credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   delete:
+ *     summary: "DELETE credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

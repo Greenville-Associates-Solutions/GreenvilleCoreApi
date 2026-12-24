@@ -28,13 +28,13 @@ const GROUP = "/api/apiserviceendpoints";
  *   get:
  *     summary: Endpoints linked to a service (port of GetEndpointsForService)
  *     tags: [ApiServiceEndpoints]
- *     parameters: [$ref: '#/components/parameters/MongoId', $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     parameters: [{ in: path, name: serviceId, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
  *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  * /api/apiserviceendpoints/by-endpoint/{apiAuditId}/{apiusername}/{apipassword}/{token}:
  *   get:
  *     summary: Services linked to an endpoint (port of GetServicesForEndpoint)
  *     tags: [ApiServiceEndpoints]
- *     parameters: [$ref: '#/components/parameters/MongoId', $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     parameters: [{ in: path, name: apiAuditId, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
  *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
  * /api/apiserviceendpoints/{apiusername}/{apipassword}/{token}:
  *   post:
@@ -47,7 +47,7 @@ const GROUP = "/api/apiserviceendpoints";
  *   post:
  *     summary: Replace all endpoints linked to a service in one call (port of SetServiceEndpoints)
  *     tags: [ApiServiceEndpoints]
- *     parameters: [$ref: '#/components/parameters/MongoId', $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     parameters: [{ in: path, name: serviceId, required: true, schema: { type: string } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
  *     requestBody:
  *       required: true
  *       content: { application/json: { schema: { type: object, properties: { apiAuditIds: { type: array, items: { type: string } } } } } }
@@ -84,3 +84,66 @@ router.delete(secure("/:id"), fusionAuth, controller.removeById);
 credentialHint(router, GROUP, "DELETE", "/:id");
 
 module.exports = router;
+
+/**
+ * @swagger
+ * /api/apiserviceendpoints/by-service/{serviceId}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: serviceId
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/apiserviceendpoints/by-endpoint/{apiAuditId}:
+ *   get:
+ *     summary: "GET credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: apiAuditId
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/apiserviceendpoints:
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/apiserviceendpoints/service/{serviceId}/set:
+ *   post:
+ *     summary: "POST credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - in: path
+ *         name: serviceId
+ *         required: true
+ *         schema: { type: string }
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/apiserviceendpoints/pair:
+ *   delete:
+ *     summary: "DELETE credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/apiserviceendpoints/{id}:
+ *   delete:
+ *     summary: "DELETE credential-hint route returns FusionIdentity HTTP 401"
+ *     description: The credential-less route returns FusionIdentity error 1002 with a secured-route example.
+ *     parameters:
+ *       - $ref: '#/components/parameters/MongoId'
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */

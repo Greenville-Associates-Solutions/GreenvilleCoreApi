@@ -14,72 +14,101 @@ const GROUP = "/api/batches";
  *   schemas:
  *     Batch:
  *       type: object
- *       required:
- *         - id
- *         - batchname
  *       properties:
  *         id:
  *           type: integer
+ *           readOnly: true
  *         batchname:
  *           type: string
+ *           maxLength: 255
+ *         batchguid:
+ *           type: string
+ *           format: uuid
+ *           readOnly: true
  *         filelocationpath:
  *           type: string
+ *           maxLength: 1000
  *         batchtype:
  *           type: integer
+ *           nullable: true
  *         batchstatus:
  *           type: integer
+ *           nullable: true
+ *         description:
+ *           type: string
+ *           maxLength: 255
+ *           nullable: true
+ *         aimodelversioninfo:
+ *           type: string
+ *           nullable: true
+ *         apihostid:
+ *           type: integer
+ *           nullable: true
  *         batchstart:
  *           type: string
  *           format: date-time
+ *           nullable: true
  *         batchend:
  *           type: string
  *           format: date-time
+ *           nullable: true
  *         qtystart:
  *           type: integer
+ *           nullable: true
  *         qtyend:
  *           type: integer
+ *           nullable: true
  *         qtyexpected:
  *           type: integer
+ *           nullable: true
  *         qtyactual:
  *           type: integer
+ *           nullable: true
  *         qtyerror:
  *           type: integer
+ *           nullable: true
  *         qty:
  *           type: integer
- *         InsertDate:
+ *           nullable: true
+ *         endpointsprocessed:
+ *           type: integer
+ *           nullable: true
+ *         totalunittests:
+ *           type: integer
+ *           nullable: true
+ *           readOnly: true
+ *         insertdate:
  *           type: string
  *           format: date-time
- *           description: Set once when the record is created
- *         LastUpdateDate:
+ *           readOnly: true
+ *         lastupdatedate:
  *           type: string
  *           format: date-time
- *           description: Refreshed on every update
- *         SoftDeleteDate:
+ *           readOnly: true
+ *         softdeletedate:
  *           type: string
  *           format: date-time
  *           nullable: true
- *           description: Null until the record is soft-deleted
- *       example:
- *         id: 1
- *         batchname: "Nightly Import"
- *         filelocationpath: "/data/imports/batch1.csv"
- *         batchtype: 2
- *         batchstatus: 1
- *         batchstart: "2026-02-05T00:27:53.038Z"
- *         batchend: "2026-02-05T00:45:10.000Z"
- *         qtystart: 0
- *         qtyend: 500
- *         qtyexpected: 500
- *         qtyactual: 498
- *         qtyerror: 2
- *         qty: 500
+ *           readOnly: true
+ *         isdeleted:
+ *           type: boolean
+ *           readOnly: true
+ *     BatchCreate:
+ *       allOf:
+ *         - $ref: '#/components/schemas/Batch'
+ *         - type: object
+ *           required:
+ *             - batchname
+ *     BatchUpdate:
+ *       allOf:
+ *         - $ref: '#/components/schemas/Batch'
  */
 
 /**
  * @swagger
- * /api/batches/{apiusername}/{apipassword}/{token}:
+ * /api/batches/unittest-total/{apiusername}/{apipassword}/{token}:
  *   get:
- *     summary: Get all batches
+ *     summary: Get the total unit tests run across non-deleted batches
  *     tags: [Batch]
  *     parameters:
  *       - $ref: '#/components/parameters/FusionUsername'
@@ -87,7 +116,40 @@ const GROUP = "/api/batches";
  *       - $ref: '#/components/parameters/FusionToken'
  *     responses:
  *       200:
- *         description: List of batches
+ *         description: Total saved unit tests
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 totalUnitTestsRunAllTime:
+ *                   type: integer
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/batches/unittest-total:
+ *   get:
+ *     summary: Credential hint for the unit-test total route
+ *     tags: [Batch]
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ */
+router.get(secure('/unittest-total'), fusionAuth, controller.getBatchUnitTestTotal);
+credentialHint(router, GROUP, "GET", "/unittest-total");
+
+/**
+ * @swagger
+ * /api/batches/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all non-deleted batches, newest first
+ *     tags: [Batch]
+ *     parameters:
+ *       - $ref: '#/components/parameters/FusionUsername'
+ *       - $ref: '#/components/parameters/FusionPassword'
+ *       - $ref: '#/components/parameters/FusionToken'
+ *     responses:
+ *       200:
+ *         description: Batches
  *         content:
  *           application/json:
  *             schema:
@@ -96,23 +158,61 @@ const GROUP = "/api/batches";
  *                 $ref: '#/components/schemas/Batch'
  *       401:
  *         $ref: '#/components/responses/FusionUnauthorized'
+ *   post:
+ *     summary: Create a batch
+ *     tags: [Batch]
+ *     parameters:
+ *       - $ref: '#/components/parameters/FusionUsername'
+ *       - $ref: '#/components/parameters/FusionPassword'
+ *       - $ref: '#/components/parameters/FusionToken'
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/BatchCreate'
+ *     responses:
+ *       201:
+ *         description: Batch created
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Batch'
+ *       400:
+ *         description: BatchName is required or the request is invalid
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/batches:
+ *   get:
+ *     summary: Credential hint for listing batches
+ *     tags: [Batch]
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   post:
+ *     summary: Credential hint for creating a batch
+ *     tags: [Batch]
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
  */
 router.get(secure('/'), fusionAuth, controller.getAllBatches);
 credentialHint(router, GROUP, "GET", "/");
+router.post(secure('/'), fusionAuth, controller.createBatch);
+credentialHint(router, GROUP, "POST", "/");
 
 /**
  * @swagger
  * /api/batches/{id}/{apiusername}/{apipassword}/{token}:
  *   get:
- *     summary: Get a batch by ID
+ *     summary: Get a non-deleted batch by ID
  *     tags: [Batch]
  *     parameters:
  *       - in: path
  *         name: id
+ *         required: true
  *         schema:
  *           type: integer
- *         required: true
- *         description: Numeric ID of the batch
  *       - $ref: '#/components/parameters/FusionUsername'
  *       - $ref: '#/components/parameters/FusionPassword'
  *       - $ref: '#/components/parameters/FusionToken'
@@ -127,17 +227,16 @@ credentialHint(router, GROUP, "GET", "/");
  *         description: Batch not found
  *       401:
  *         $ref: '#/components/responses/FusionUnauthorized'
- */
-router.get(secure('/:id'), fusionAuth, controller.getBatchById);
-credentialHint(router, GROUP, "GET", "/:id");
-
-/**
- * @swagger
- * /api/batches/{apiusername}/{apipassword}/{token}:
- *   post:
- *     summary: Create a new batch
+ *   put:
+ *     summary: Update supplied batch fields
+ *     description: Only fields included in the request body are updated; totalunittests is recalculated by the API.
  *     tags: [Batch]
  *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
  *       - $ref: '#/components/parameters/FusionUsername'
  *       - $ref: '#/components/parameters/FusionPassword'
  *       - $ref: '#/components/parameters/FusionToken'
@@ -146,18 +245,91 @@ credentialHint(router, GROUP, "GET", "/:id");
  *       content:
  *         application/json:
  *           schema:
- *             $ref: '#/components/schemas/Batch'
+ *             $ref: '#/components/schemas/BatchUpdate'
  *     responses:
- *       201:
- *         description: Batch created
+ *       200:
+ *         description: Batch updated
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Batch'
+ *       400:
+ *         description: Invalid request
+ *       404:
+ *         description: Batch not found
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   delete:
+ *     summary: Soft-delete a batch
+ *     tags: [Batch]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *       - $ref: '#/components/parameters/FusionUsername'
+ *       - $ref: '#/components/parameters/FusionPassword'
+ *       - $ref: '#/components/parameters/FusionToken'
+ *     responses:
+ *       200:
+ *         description: Batch soft-deleted
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                 id:
+ *                   type: integer
+ *       404:
+ *         description: Batch not found
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ * /api/batches/{id}:
+ *   get:
+ *     summary: Credential hint for getting a batch by ID
+ *     tags: [Batch]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   put:
+ *     summary: Credential hint for updating a batch
+ *     tags: [Batch]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
+ *       401:
+ *         $ref: '#/components/responses/FusionUnauthorized'
+ *   delete:
+ *     summary: Credential hint for deleting a batch
+ *     tags: [Batch]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         required: true
+ *         schema:
+ *           type: integer
+ *     responses:
  *       401:
  *         $ref: '#/components/responses/FusionUnauthorized'
  */
-router.post(secure('/'), fusionAuth, controller.createBatch);
-credentialHint(router, GROUP, "POST", "/");
+router.get(secure('/:id'), fusionAuth, controller.getBatchById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure('/:id'), fusionAuth, controller.updateBatch);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure('/:id'), fusionAuth, controller.deleteBatch);
+credentialHint(router, GROUP, "DELETE", "/:id");
 
 module.exports = router;
