@@ -1,0 +1,66 @@
+// Gem/routes/gphysicalpar.controller.js — port of GphysicalparEndpoints's MapGphysicalparEndpoints, "/api/Gphysicalpar".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/gphysicalpar.controller");
+
+const GROUP = "/api/Gphysicalpar";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Gphysicalpar:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         siteid: { type: integer, nullable: true }
+ *         description: { type: string, nullable: true }
+ *         inventoryid: { type: string, nullable: true }
+ *         region: { type: string, nullable: true }
+ *         rackid: { type: string, nullable: true }
+ *         instanceid: { type: integer, nullable: true }
+ *         custid: { type: integer, nullable: true }
+ *         serialnumber: { type: string, nullable: true }
+ * /api/Gphysicalpar/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Gphysicalpar records (port of GphysicalparEndpoints GET /)
+ *     tags: [Gphysicalpar]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Gphysicalpar record (port of GphysicalparEndpoints POST /)
+ *     tags: [Gphysicalpar]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Gphysicalpar' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Gphysicalpar/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Gphysicalpar record by id (port of GphysicalparEndpoints GET /{id})
+ *     tags: [Gphysicalpar]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Gphysicalpar record (port of GphysicalparEndpoints PUT /{id})
+ *     tags: [Gphysicalpar]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Gphysicalpar record (port of GphysicalparEndpoints DELETE /{id})
+ *     tags: [Gphysicalpar]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;

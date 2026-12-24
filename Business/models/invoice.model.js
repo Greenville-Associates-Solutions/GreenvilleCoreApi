@@ -1,5 +1,9 @@
 // Business/models/invoice.model.js — port of analyticsgen4v5/Models/Invoice.cs (Enterprise.Models.Invoice).
 // One row per customer per billing period, generated from apiusage.html's already-computed line items.
+// Registered as "BusinessInvoice", not "Invoice": models/invoiceModel.js already registers "Invoice" for an
+// unrelated customer-billing entity (different collection - lowercase "invoices" vs this one's "Invoices" -
+// but the same Mongoose model-name registry key), and whichever file requires first would otherwise win that
+// race and silently hand both callers the wrong schema.
 const mongoose = require("mongoose");
 
 const invoiceSchema = new mongoose.Schema(
@@ -21,4 +25,4 @@ const invoiceSchema = new mongoose.Schema(
   { collection: "Invoices" }
 );
 
-module.exports = mongoose.models.Invoice || mongoose.model("Invoice", invoiceSchema);
+module.exports = mongoose.models.BusinessInvoice || mongoose.model("BusinessInvoice", invoiceSchema);

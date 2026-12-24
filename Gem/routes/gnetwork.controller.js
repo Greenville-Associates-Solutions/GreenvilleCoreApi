@@ -1,0 +1,62 @@
+// Gem/routes/gnetwork.controller.js — port of GnetworkEndpoints's MapGnetworkEndpoints, "/api/Gnetwork".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/gnetwork.controller");
+
+const GROUP = "/api/Gnetwork";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Gnetwork:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         networkid: { type: integer, nullable: true }
+ *         networktypeid: { type: integer, nullable: true }
+ *         description: { type: string, nullable: true }
+ *         inventoryid: { type: string, nullable: true }
+ * /api/Gnetwork/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Gnetwork records (port of GnetworkEndpoints GET /)
+ *     tags: [Gnetwork]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Gnetwork record (port of GnetworkEndpoints POST /)
+ *     tags: [Gnetwork]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Gnetwork' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Gnetwork/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Gnetwork record by id (port of GnetworkEndpoints GET /{id})
+ *     tags: [Gnetwork]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Gnetwork record (port of GnetworkEndpoints PUT /{id})
+ *     tags: [Gnetwork]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Gnetwork record (port of GnetworkEndpoints DELETE /{id})
+ *     tags: [Gnetwork]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;

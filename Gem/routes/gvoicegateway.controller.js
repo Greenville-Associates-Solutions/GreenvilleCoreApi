@@ -1,0 +1,65 @@
+// Gem/routes/gvoicegateway.controller.js — port of GvoicegatewayEndpoints's MapGvoicegatewayEndpoints, "/api/Gvoicegateway".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/gvoicegateway.controller");
+
+const GROUP = "/api/Gvoicegateway";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Gvoicegateway:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         switchid: { type: string, nullable: true }
+ *         description: { type: string, nullable: true }
+ *         ipaddress: { type: string, nullable: true }
+ *         telemetryipaddress: { type: string, nullable: true }
+ *         vpnid1: { type: string, nullable: true }
+ *         vpnid2: { type: string, nullable: true }
+ *         inventoryid: { type: string, nullable: true }
+ * /api/Gvoicegateway/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Gvoicegateway records (port of GvoicegatewayEndpoints GET /)
+ *     tags: [Gvoicegateway]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Gvoicegateway record (port of GvoicegatewayEndpoints POST /)
+ *     tags: [Gvoicegateway]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Gvoicegateway' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Gvoicegateway/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Gvoicegateway record by id (port of GvoicegatewayEndpoints GET /{id})
+ *     tags: [Gvoicegateway]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Gvoicegateway record (port of GvoicegatewayEndpoints PUT /{id})
+ *     tags: [Gvoicegateway]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Gvoicegateway record (port of GvoicegatewayEndpoints DELETE /{id})
+ *     tags: [Gvoicegateway]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;

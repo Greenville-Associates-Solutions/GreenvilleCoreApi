@@ -1,0 +1,65 @@
+// Gem/routes/gdbmsinstance.controller.js — port of GdbmsinstanceEndpoints's MapGdbmsinstanceEndpoints, "/api/Gdbms".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/gdbmsinstance.controller");
+
+const GROUP = "/api/Gdbms";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Gdbmsinstance:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         siteid: { type: integer, nullable: true }
+ *         description: { type: string, nullable: true }
+ *         vendorid: { type: string, nullable: true }
+ *         techcontactid: { type: integer, nullable: true }
+ *         sitecontactid: { type: integer, nullable: true }
+ *         region: { type: integer, nullable: true }
+ *         instanceid: { type: integer, nullable: true }
+ * /api/Gdbms/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Gdbmsinstance records (port of GdbmsinstanceEndpoints GET /)
+ *     tags: [Gdbmsinstance]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Gdbmsinstance record (port of GdbmsinstanceEndpoints POST /)
+ *     tags: [Gdbmsinstance]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Gdbmsinstance' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Gdbms/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Gdbmsinstance record by id (port of GdbmsinstanceEndpoints GET /{id})
+ *     tags: [Gdbmsinstance]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Gdbmsinstance record (port of GdbmsinstanceEndpoints PUT /{id})
+ *     tags: [Gdbmsinstance]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Gdbmsinstance record (port of GdbmsinstanceEndpoints DELETE /{id})
+ *     tags: [Gdbmsinstance]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;

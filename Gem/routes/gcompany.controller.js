@@ -1,0 +1,64 @@
+// Gem/routes/gcompany.controller.js — port of GcompanyEndpoints's MapGcompanyEndpoints, "/api/Gcompany".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/gcompany.controller");
+
+const GROUP = "/api/Gcompany";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Gcompany:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         companyname: { type: string, nullable: true }
+ *         dynamicsid: { type: string, nullable: true }
+ *         oracleid: { type: string, nullable: true }
+ *         alohaid: { type: string, nullable: true }
+ *         region: { type: integer, nullable: true }
+ *         sitehq: { type: integer, nullable: true }
+ * /api/Gcompany/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Gcompany records (port of GcompanyEndpoints GET /)
+ *     tags: [Gcompany]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Gcompany record (port of GcompanyEndpoints POST /)
+ *     tags: [Gcompany]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Gcompany' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Gcompany/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Gcompany record by id (port of GcompanyEndpoints GET /{id})
+ *     tags: [Gcompany]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Gcompany record (port of GcompanyEndpoints PUT /{id})
+ *     tags: [Gcompany]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Gcompany record (port of GcompanyEndpoints DELETE /{id})
+ *     tags: [Gcompany]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;

@@ -1,0 +1,63 @@
+// Gem/routes/gconduit.controller.js — port of GconduitEndpoints's MapGconduitEndpoints, "/api/Gconduit".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/gconduit.controller");
+
+const GROUP = "/api/Gconduit";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Gconduit:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         conduitid: { type: string, nullable: true }
+ *         conduittype: { type: integer, nullable: true }
+ *         rowid: { type: integer, nullable: true }
+ *         description: { type: string, nullable: true }
+ *         inventoryid: { type: string, nullable: true }
+ * /api/Gconduit/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Gconduit records (port of GconduitEndpoints GET /)
+ *     tags: [Gconduit]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Gconduit record (port of GconduitEndpoints POST /)
+ *     tags: [Gconduit]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Gconduit' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Gconduit/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Gconduit record by id (port of GconduitEndpoints GET /{id})
+ *     tags: [Gconduit]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Gconduit record (port of GconduitEndpoints PUT /{id})
+ *     tags: [Gconduit]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Gconduit record (port of GconduitEndpoints DELETE /{id})
+ *     tags: [Gconduit]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;

@@ -1,0 +1,60 @@
+// Gem/routes/ggridtopology.controller.js — port of GgridtopologyEndpoints's MapGgridtopologyEndpoints, "/api/Ggridtopology".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/ggridtopology.controller");
+
+const GROUP = "/api/Ggridtopology";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Ggridtopology:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         topologyid: { type: string, nullable: true }
+ *         topologydescription: { type: string, nullable: true }
+ * /api/Ggridtopology/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Ggridtopology records (port of GgridtopologyEndpoints GET /)
+ *     tags: [Ggridtopology]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Ggridtopology record (port of GgridtopologyEndpoints POST /)
+ *     tags: [Ggridtopology]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Ggridtopology' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Ggridtopology/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Ggridtopology record by id (port of GgridtopologyEndpoints GET /{id})
+ *     tags: [Ggridtopology]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Ggridtopology record (port of GgridtopologyEndpoints PUT /{id})
+ *     tags: [Ggridtopology]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Ggridtopology record (port of GgridtopologyEndpoints DELETE /{id})
+ *     tags: [Ggridtopology]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;

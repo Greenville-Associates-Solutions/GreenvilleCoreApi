@@ -1,0 +1,66 @@
+// Gem/routes/ggateway.controller.js — port of GgatewayEndpoints's MapGgatewayEndpoints, "/api/Ggateway".
+const express = require("express");
+const router = express.Router();
+const { fusionAuth, secure, credentialHint } = require("../../middleware/fusionAuth");
+const controller = require("../controllers/ggateway.controller");
+
+const GROUP = "/api/Ggateway";
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Ggateway:
+ *       type: object
+ *       properties:
+ *         id: { type: integer }
+ *         auditorId: { type: integer, nullable: true }
+ *         gatewayid: { type: string, nullable: true }
+ *         gatewaytype: { type: integer, nullable: true }
+ *         description: { type: string, nullable: true }
+ *         ipaddress: { type: string, nullable: true }
+ *         telemetryipaddress: { type: string, nullable: true }
+ *         vpnid1: { type: string, nullable: true }
+ *         vpnid2: { type: string, nullable: true }
+ *         inventoryid: { type: string, nullable: true }
+ * /api/Ggateway/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get all Ggateway records (port of GgatewayEndpoints GET /)
+ *     tags: [Ggateway]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   post:
+ *     summary: Create a Ggateway record (port of GgatewayEndpoints POST /)
+ *     tags: [Ggateway]
+ *     parameters: [$ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Ggateway' } } } }
+ *     responses: { 201: { description: Created }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ * /api/Ggateway/{id}/{apiusername}/{apipassword}/{token}:
+ *   get:
+ *     summary: Get a Ggateway record by id (port of GgatewayEndpoints GET /{id})
+ *     tags: [Ggateway]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   put:
+ *     summary: Update a Ggateway record (port of GgatewayEndpoints PUT /{id})
+ *     tags: [Ggateway]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 202: { description: Accepted }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ *   delete:
+ *     summary: Delete a Ggateway record (port of GgatewayEndpoints DELETE /{id})
+ *     tags: [Ggateway]
+ *     parameters: [{ in: path, name: id, required: true, schema: { type: integer } }, $ref: '#/components/parameters/FusionUsername', $ref: '#/components/parameters/FusionPassword', $ref: '#/components/parameters/FusionToken']
+ *     responses: { 200: { description: OK }, 404: { description: Not found }, 401: { $ref: '#/components/responses/FusionUnauthorized' } }
+ */
+router.get(secure("/"), fusionAuth, controller.getAll);
+credentialHint(router, GROUP, "GET", "/");
+router.post(secure("/"), fusionAuth, controller.create);
+credentialHint(router, GROUP, "POST", "/");
+router.get(secure("/:id"), fusionAuth, controller.getById);
+credentialHint(router, GROUP, "GET", "/:id");
+router.put(secure("/:id"), fusionAuth, controller.update);
+credentialHint(router, GROUP, "PUT", "/:id");
+router.delete(secure("/:id"), fusionAuth, controller.remove);
+credentialHint(router, GROUP, "DELETE", "/:id");
+
+module.exports = router;
