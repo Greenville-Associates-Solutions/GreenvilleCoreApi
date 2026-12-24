@@ -1,0 +1,59 @@
+// Business/controllers/customer.controller.js — port of analyticsgen4v5/BusinessControllers/Customers.secure.cs (CustomerEndpoints).
+const Customer = require("../models/customer.model");
+
+exports.getAll = async (req, res) => {
+  try {
+    res.json(await Customer.find());
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+exports.getById = async (req, res) => {
+  try {
+    const row = await Customer.findById(req.params.id);
+    if (!row) return res.status(404).end();
+    res.json(row);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+exports.create = async (req, res) => {
+  try {
+    const row = await Customer.create(req.body);
+    res.status(201).json({ success: true, message: "POST Success", id: row._id });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+};
+
+exports.update = async (req, res) => {
+  try {
+    const row = await Customer.findById(req.params.id);
+    if (!row) return res.status(404).end();
+
+    const body = req.body || {};
+    for (const field of [
+      "fullName", "userId", "account", "subaccount", "microsoftID", "alohaID", "oracleID",
+      "addressId", "primaryTraderId", "secondaryTraderId", "traderGroup"
+    ]) {
+      if (Object.prototype.hasOwnProperty.call(body, field)) row[field] = body[field];
+    }
+
+    await row.save();
+    res.json({ success: true, message: "PUT Success", id: row._id });
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+};
+
+exports.remove = async (req, res) => {
+  try {
+    const row = await Customer.findByIdAndDelete(req.params.id);
+    if (!row) return res.status(404).end();
+    res.json({ success: true, message: "DELETE Success", id: row._id });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};

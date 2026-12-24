@@ -343,8 +343,12 @@ app.use("/api/cases", require("./routes/caseRoutes"));
 
 //10/17/2026
 //Added CTSSNMPv5
-const ctssnmpv5Routes = require("./routes/Ctssnmpv5Routes");
-app.use(ctssnmpv5Routes);
+// Superseded below by Business/routes/ctssnmpv5.controller.js (mounted at /api/Ctssnmpv5): this older port
+// used a 2-segment /:apiusername/:apipassword path with no token, which both doesn't match the real C#
+// source (Ctssnmpv5Endpoints requires .../{apiusername}/{apipassword}/{token}) and silently shadowed the
+// new port's 3-segment GET route for any 3-segment request. Left unmounted rather than deleted.
+// const ctssnmpv5Routes = require("./routes/Ctssnmpv5Routes");
+// app.use(ctssnmpv5Routes);
 // --------------------------------------------------------------------------------------------------------------------------------------------------------
 // TOTAL ROUTES:51 x 5 +(User, Region, SalesId)= 255 ENPOINTS + LICENSE & LICENSELOGS & ANALYSTS, QUOTES AND SPECIALPRICING (ADD GET BY USER, BY GROUP, BY COMPANY) = 265 TOTAL API ENDPOINTS ALL BUILT OR PORTED IN SPRING OF 2026.
 // NOTES ON PORT VS NEW || NEW->(SONGS(1), PROJECT TASKS(5), SALES (4 OF 8), DTOS (2 OF 4), LICENSES(2) -> 14/47 TABLES NEW -> 33 TABLES PORTED FROM C#.
@@ -441,6 +445,38 @@ app.use("/api/salesorder", require("./Business/routes/salesorder.controller"));
 app.use("/api/salesorderline", require("./Business/routes/salesorderline.controller"));
 app.use("/api/salesinvoice", require("./Business/routes/salesinvoice.controller"));
 app.use("/api/salesinvoiceline", require("./Business/routes/salesinvoiceline.controller"));
+
+// Business wave 3 (file uploads - needs AZURE_BLOB_STORAGE_CONNECTION_STRING env var)
+app.use("/api/arcustomer", require("./Business/routes/arcustomer.controller"));
+app.use("/api/accountsreceivable", require("./Business/routes/accountsreceivable.controller"));
+app.use("/api/accountspayable", require("./Business/routes/accountspayable.controller"));
+app.use("/api/bankdeposit", require("./Business/routes/bankdeposit.controller"));
+app.use("/api/bankdepositcheck", require("./Business/routes/bankdepositcheck.controller"));
+app.use("/api/bankstatement", require("./Business/routes/bankstatement.controller"));
+app.use("/api/companyregistration", require("./Business/routes/companyregistration.controller"));
+app.use("/api/companyregistrationevent", require("./Business/routes/companyregistrationevent.controller"));
+app.use("/api/invoice", require("./Business/routes/invoice.controller"));
+
+// Business wave 4 (stock-trading + HR/payroll cluster - in progress)
+app.use("/api/Allstock", require("./Business/routes/allstock.controller"));
+app.use("/api/SystemStocks", require("./Business/routes/systemstock.controller"));
+app.use("/api/analyst", require("./Business/routes/analyst.controller"));
+app.use("/api/trader", require("./Business/routes/trader.controller"));
+app.use("/api/CustomerHoldings", require("./Business/routes/customerholdings.controller"));
+app.use("/api/CustomerAssets", require("./Business/routes/customerasset.controller"));
+app.use("/api/Portfolios", require("./Business/routes/portfolio.controller"));
+app.use("/api/PortfolioStocks", require("./Business/routes/portfoliostock.controller"));
+app.use("/api/TradeOrders", require("./Business/routes/tradeorder.controller"));
+app.use("/api/InvestmentProposals", require("./Business/routes/investmentproposal.controller"));
+app.use("/api/InvestmentProposalStocks", require("./Business/routes/investmentproposalstock.controller"));
+app.use("/api/Sectorsummaries", require("./Business/routes/sectorssummary.controller"));
+app.use("/api/sectorselections", require("./Business/routes/sectorselection.controller"));
+app.use("/api/UserWatchlist", require("./Business/routes/userwatchlist.controller"));
+app.use("/api/Ctssnmpv5", require("./Business/routes/ctssnmpv5.controller"));
+app.use("/api/Customers", require("./Business/routes/customer.controller"));
+app.use("/api/Employees", require("./Business/routes/employee.controller"));
+app.use("/api/EmpAuth", require("./Business/routes/empauth.controller"));
+app.use("/api/hr", require("./Business/routes/hr.controller"));
 
 // Security (port of analyticsgen4v5/SecurityModels + SecurityControllers)
 app.use("/api/syslog", require("./Security/routes/syslog.controller"));
