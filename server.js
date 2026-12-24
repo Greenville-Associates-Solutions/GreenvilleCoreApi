@@ -420,6 +420,28 @@ app.use("/api/AuditorConfiguration", require("./Audit/routes/auditorconfiguratio
 app.use("/api/AuditorConfigurationHost", require("./Audit/routes/auditorconfigurationhost.controller"));
 app.use("/audit/azurenetworking", require("./Audit/routes/auditazurenetworking.controller"));
 
+// Business (port of analyticsgen4v5/BusinessControllers + Models - wave 1: foundational, no file uploads)
+app.use("/api/chartofaccount", require("./Business/routes/chartofaccount.controller"));
+app.use("/api/creditanalyst", require("./Business/routes/creditanalyst.controller"));
+app.use("/api/customerbankaccount", require("./Business/routes/customerbankaccount.controller"));
+app.use("/api/servicecatalog", require("./Business/routes/servicecatalog.controller"));
+app.use("/api/userservices", require("./Business/routes/userservice.controller"));
+
+// Business wave 2 (plain CRUD, no file uploads)
+app.use("/api/glsummary", require("./Business/routes/glsummary.controller"));
+app.use("/api/gltransactions", require("./Business/routes/gltransaction.controller"));
+app.use("/api/shareholder", require("./Business/routes/shareholder.controller"));
+app.use("/api/shareholderdetail", require("./Business/routes/shareholderdetail.controller"));
+app.use("/api/taxtablestate", require("./Business/routes/taxtablestate.controller"));
+app.use("/api/taxtableu", require("./Business/routes/taxtableu.controller"));
+app.use("/api/fixedasset", require("./Business/routes/fixedasset.controller"));
+app.use("/api/purchaseorder", require("./Business/routes/purchaseorder.controller"));
+app.use("/api/purchaseorderline", require("./Business/routes/purchaseorderline.controller"));
+app.use("/api/salesorder", require("./Business/routes/salesorder.controller"));
+app.use("/api/salesorderline", require("./Business/routes/salesorderline.controller"));
+app.use("/api/salesinvoice", require("./Business/routes/salesinvoice.controller"));
+app.use("/api/salesinvoiceline", require("./Business/routes/salesinvoiceline.controller"));
+
 // Security (port of analyticsgen4v5/SecurityModels + SecurityControllers)
 app.use("/api/syslog", require("./Security/routes/syslog.controller"));
 app.use("/api/Sessionlog", require("./Security/routes/sessionlog.controller"));
