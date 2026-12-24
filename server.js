@@ -418,6 +418,7 @@ app.use("/api/TableAuditRun", require("./Audit/routes/tableauditrun.controller")
 app.use("/api/inventorypollinghistory", require("./Audit/routes/inventorypollinghistory.controller"));
 app.use("/api/AuditorConfiguration", require("./Audit/routes/auditorconfiguration.controller"));
 app.use("/api/AuditorConfigurationHost", require("./Audit/routes/auditorconfigurationhost.controller"));
+app.use("/audit/azurenetworking", require("./Audit/routes/auditazurenetworking.controller"));
 
 // Security (port of analyticsgen4v5/SecurityModels + SecurityControllers)
 app.use("/api/syslog", require("./Security/routes/syslog.controller"));
@@ -427,6 +428,7 @@ app.use("/api/Useraction", require("./Security/routes/useraction.controller"));
 app.use("/api/LearnLog", require("./Security/routes/learnlog.controller"));
 app.use("/api/lunalog", require("./Security/routes/lunalog.controller"));
 app.use("/api/userprofilelog", require("./Security/routes/userprofilelog.controller"));
+app.use("/api/UserDownloadLogs", require("./Security/routes/userdownloadlog.controller"));
 
 // URL-parity aliases: the C# routes for these are /api/Usernotices, /api/Apilog and /api/Usersession,
 // but the existing Node ports were mounted under different paths. Same router, added path - the old

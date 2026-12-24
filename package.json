@@ -9,9 +9,10 @@
     "buildapi": "yarn add express mongoose morgan dotenv swagger-ui-express swagger-jsdoc cors express-basic-auth bcryptjs jsonwebtoken openapi-types@latest axios oauth-1.0a crypto twitter-api-v2 pki-lite pki-lite-crypto-extended uuid sequelize"
   },
   "engines": {
-  "node": ">=25"
-},
+    "node": ">=25"
+  },
   "dependencies": {
+    "@azure/identity": "^4.14.1",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.6",
     "dotenv": "^16.4.5",
@@ -20,10 +21,11 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.0.0",
     "morgan": "^1.10.0",
+    "mssql": "^12.8.9",
+    "openapi-types": "^12.1.3",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
     "vite": "^8.0.1",
-    "yarn-upgrade-all": "^0.7.5",
-    "openapi-types": "^12.1.3"
+    "yarn-upgrade-all": "^0.7.5"
   }
 }
