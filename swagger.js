@@ -13,7 +13,7 @@ const options = {
     }
   },
 
-  apis: ["./routes/*.js", "./Audit/routes/*.js", "./Security/routes/*.js", "./Business/routes/*.js", "./Gem/routes/*.js", "./server.js"]
+  apis: ["./routes/*.js", "./Audit/routes/*.js", "./Security/routes/*.js", "./Business/routes/*.js", "./Gem/routes/*.js", "./EIS/routes/*.js", "./server.js"]
 };
 
 module.exports = swaggerJsdoc(options);

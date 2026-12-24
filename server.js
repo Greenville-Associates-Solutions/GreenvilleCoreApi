@@ -559,6 +559,51 @@ app.use("/api/Gwholesaler", require("./Gem/routes/gwholesaler.controller"));
 app.use("/api/Gworkorder", require("./Gem/routes/gworkorder.controller"));
 app.use("/WordPressGrid", require("./Gem/routes/gwordpressgrid.controller"));
 
+// EISControllers (port of analyticsgen4v5/EISControllers - HR/employee-compliance domain, all 40
+// source files via the same Gen5 FusionAuth.Filter/MapCredentialHints template; Cart and Emailfailurelog
+// reuse pre-existing Node models rather than duplicating them - see EIS/_report.json)
+app.use("/api/capaction", require("./EIS/routes/capaction.controller"));
+app.use("/api/capcontroller", require("./EIS/routes/capcontroller.controller"));
+app.use("/api/cart", require("./EIS/routes/cart.controller"));
+app.use("/api/certcalogue", require("./EIS/routes/certcalogue.controller"));
+app.use("/api/certcompliance", require("./EIS/routes/certcompliance.controller"));
+app.use("/api/certification", require("./EIS/routes/certification.controller"));
+app.use("/api/certrequirement", require("./EIS/routes/certrequirement.controller"));
+app.use("/api/certtype", require("./EIS/routes/certtype.controller"));
+app.use("/api/cloudaction", require("./EIS/routes/cloudaction.controller"));
+app.use("/api/cloudcontroller", require("./EIS/routes/cloudcontroller.controller"));
+app.use("/api/emailfailurelog", require("./EIS/routes/emailfailurelog.controller"));
+app.use("/api/empdependent", require("./EIS/routes/empdependent.controller"));
+app.use("/api/empdirectdepositinfo", require("./EIS/routes/empdirectdepositinfo.controller"));
+app.use("/api/empdocument", require("./EIS/routes/empdocument.controller"));
+app.use("/api/empemergencycontact", require("./EIS/routes/empemergencycontact.controller"));
+app.use("/api/empjobdetail", require("./EIS/routes/empjobdetail.controller"));
+app.use("/api/employeepayrate", require("./EIS/routes/employeepayrate.controller"));
+app.use("/api/employeevacination", require("./EIS/routes/employeevacination.controller"));
+app.use("/api/employeereview", require("./EIS/routes/employee_review.controller"));
+app.use("/api/emppayrolldeduction", require("./EIS/routes/emppayrolldeduction.controller"));
+app.use("/api/emppayrolltaxcategory", require("./EIS/routes/emppayrolltaxcategory.controller"));
+app.use("/api/empprofile", require("./EIS/routes/empprofile.controller"));
+app.use("/api/emptransfer", require("./EIS/routes/emptransfer.controller"));
+app.use("/api/gagridconfig", require("./EIS/routes/gagridconfig.controller"));
+app.use("/api/geocodebase", require("./EIS/routes/geocodebase.controller"));
+app.use("/api/hrapplication", require("./EIS/routes/hrapplication.controller"));
+app.use("/api/hrinterview", require("./EIS/routes/hrinterview.controller"));
+app.use("/api/hronboarding", require("./EIS/routes/hronboarding.controller"));
+app.use("/api/hrpto", require("./EIS/routes/hr_pto.controller"));
+app.use("/api/hrptotransaction", require("./EIS/routes/hr_pto_transaction.controller"));
+app.use("/api/ilecaction", require("./EIS/routes/ilecaction.controller"));
+app.use("/api/ileccontroller", require("./EIS/routes/ileccontroller.controller"));
+app.use("/api/imagequery", require("./EIS/routes/imagequery.controller"));
+app.use("/api/proclassesdetail", require("./EIS/routes/proclassesdetail.controller"));
+app.use("/api/resdetail", require("./EIS/routes/resdetail.controller"));
+app.use("/api/role", require("./EIS/routes/role.controller"));
+app.use("/api/shippingaddr", require("./EIS/routes/shippingaddr.controller"));
+app.use("/api/skillsdetail", require("./EIS/routes/skillsdetail.controller"));
+app.use("/api/timesheet", require("./EIS/routes/timesheet.controller"));
+app.use("/api/voicecommand", require("./EIS/routes/voicecommand.controller"));
+
+
 
 // Security (port of analyticsgen4v5/SecurityModels + SecurityControllers)
 app.use("/api/syslog", require("./Security/routes/syslog.controller"));

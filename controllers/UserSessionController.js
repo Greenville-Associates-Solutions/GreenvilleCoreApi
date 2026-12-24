@@ -18,8 +18,10 @@ const SECURITY_CONTACT = "John S. Stritzinger (stritzj@email.sc.edu | 843.352.34
 const DATA_CLASSIFICATION = "G4Analytics.FismaHigh";
 const AUTH_MODEL = "<route>/secure/{apiusername}/{apipassword}/{token}; POST /{userId} and PUT /{id}?UserToken= open (session sign-in / sign-out)";
 
+// 401 + WWW-Authenticate: FusionIdentity realm="Luna5" - see middleware/fusionAuth.js's CHALLENGE_HEADER note;
+// matches ServicesGlobals/NewSiteValidationForExtendedAPIs.cs's Challenge/ChallengeResult exactly.
 function credentialsRequired(res, example) {
-  return res.status(400).json({
+  return res.set("WWW-Authenticate", 'FusionIdentity realm="Luna5"').status(401).json({
     errorCode: 1002,
     error: "FusionIdentity Error 1002: apiusername, apipassword and token required",
     example

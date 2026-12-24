@@ -7,11 +7,14 @@
 // The original (credential-less) path is kept mounted too, answering FusionIdentity Error 1002 with an example
 // of the secured route, instead of a bare 404.
 //
-// Status code: the C# comment says FusionAuth answers 400, but SystemConsoleRoutes.js (the only other Node
-// caller of this same ValidationRoutines.validateRequest) already answers 401, which also matches the
-// `.Produces(401)` annotation on every C# Audit endpoint. Kept at 401 here for consistency with both.
+// Status + header: confirmed against the real ServicesGlobals/NewSiteValidationForExtendedAPIs.cs (Challenge /
+// ChallengeResult) - every insufficient-credentials response in the C# API, hint routes included, is 401 with
+// a `WWW-Authenticate: FusionIdentity realm="Luna5"` header ("so there is exactly one 401 / WWW-Authenticate
+// shape to audit" - the C# comment notes a real auditor/scanner checks for this standards-correct challenge).
+// Both response paths below must set it.
 const ValidationRoutines = require("../services/ValidationRoutines");
 
+const CHALLENGE_HEADER = 'FusionIdentity realm="Luna5"';
 const CREDENTIALS = "/:apiusername/:apipassword/:token";
 
 // "/" -> "/:apiusername/:apipassword/:token", "/:id" -> "/:id/:apiusername/:apipassword/:token"
@@ -25,7 +28,7 @@ async function fusionAuth(req, res, next) {
   const { apiusername, apipassword, token } = req.params;
   try {
     const refused = await ValidationRoutines.validateRequest(apiusername, apipassword, token);
-    if (refused) return res.status(401).json(refused);
+    if (refused) return res.set("WWW-Authenticate", CHALLENGE_HEADER).status(401).json(refused);
     next();
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -33,12 +36,13 @@ async function fusionAuth(req, res, next) {
 }
 
 // Mounts a hint handler at `pattern` (the original, credential-less path) that always answers 1002 with an
-// example of the real secured route, so a call without credentials gets a helpful 400 instead of a 404.
+// example of the real secured route, so a call without credentials gets a standards-correct 401 challenge
+// instead of a bare 404.
 function credentialHint(router, groupPath, method, pattern) {
   const base = groupPath.endsWith("/") ? groupPath.slice(0, -1) : groupPath;
   const example = (base + secure(pattern)).replace(/:([A-Za-z0-9_]+)/g, "{$1}");
   router[method.toLowerCase()](pattern, (req, res) =>
-    res.status(400).json({
+    res.set("WWW-Authenticate", CHALLENGE_HEADER).status(401).json({
       errorCode: 1002,
       error: "FusionIdentity Error 1002: apiusername, apipassword and token required",
       example
@@ -46,4 +50,4 @@ function credentialHint(router, groupPath, method, pattern) {
   );
 }
 
-module.exports = { fusionAuth, secure, credentialHint, CREDENTIALS };
+module.exports = { fusionAuth, secure, credentialHint, CREDENTIALS, CHALLENGE_HEADER };
