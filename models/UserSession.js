@@ -34,7 +34,21 @@ const userSessionSchema = new mongoose.Schema(
      // NEW
     ipaddress: { type: String },
     location: { type: String },
-    useridasstring: { type: String }
+    useridasstring: { type: String },
+
+    // Added for the Z2UsersessionController.cs port (sign-in/sign-out, apisec-check) - see
+    // routes/UserSessionSecureRoutes.js. googleToken/facebookToken/microsoftToken/targetcipher match the C#
+    // Usersession model's fields of the same name; role/role2/role3/customerId are snapshotted from the owning
+    // User at sign-in time, same as the C# SignIn() handler.
+    googleToken: { type: String },
+    facebookToken: { type: String },
+    microsoftToken: { type: String },
+    targetcipher: { type: String },
+    captcha: { type: String },
+    role: { type: String },
+    role2: { type: String },
+    role3: { type: String },
+    customerId: { type: String }
   },
   { timestamps: true }
 );

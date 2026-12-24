@@ -269,6 +269,7 @@ app.use("/projectmilestones", require("./routes/projectMilestoneRoutes"));
 
 // SSO (2)
 app.use("/usersessions", require("./routes/UserSessionRoutes"));
+app.use("/api/Usersession", require("./routes/UserSessionSecureRoutes"));
 app.use("/auth", require("./routes/authRoutes"));
 
 // OTHER (1)
@@ -411,6 +412,28 @@ app.use("/api/apipricing", require("./Audit/routes/apipricing.controller"));
 app.use("/api/auditconfig", require("./Audit/routes/AuditConfigEndpoints-110"));
 app.use("/api/app/directory", require("./Audit/routes/apidirectory.controller"));
 app.use("/api/AuditSql", require("./Audit/routes/auditsql.controller"));
+app.use("/api/websites", require("./Audit/routes/auditwebsite.controller"));
+app.use("/auditendpointgrowth", require("./Audit/routes/auditendpointgrowth.controller"));
+app.use("/api/TableAuditRun", require("./Audit/routes/tableauditrun.controller"));
+app.use("/api/inventorypollinghistory", require("./Audit/routes/inventorypollinghistory.controller"));
+app.use("/api/AuditorConfiguration", require("./Audit/routes/auditorconfiguration.controller"));
+app.use("/api/AuditorConfigurationHost", require("./Audit/routes/auditorconfigurationhost.controller"));
+
+// Security (port of analyticsgen4v5/SecurityModels + SecurityControllers)
+app.use("/api/syslog", require("./Security/routes/syslog.controller"));
+app.use("/api/Sessionlog", require("./Security/routes/sessionlog.controller"));
+app.use("/api/Superuserlog", require("./Security/routes/superuserlog.controller"));
+app.use("/api/Useraction", require("./Security/routes/useraction.controller"));
+app.use("/api/LearnLog", require("./Security/routes/learnlog.controller"));
+app.use("/api/lunalog", require("./Security/routes/lunalog.controller"));
+app.use("/api/userprofilelog", require("./Security/routes/userprofilelog.controller"));
+
+// URL-parity aliases: the C# routes for these are /api/Usernotices, /api/Apilog and /api/Usersession,
+// but the existing Node ports were mounted under different paths. Same router, added path - the old
+// mounts above (userNoticeRoutes, apiLogRoutes, and UserSessionRoutes below) are untouched so nothing
+// already calling them breaks.
+app.use("/api/Usernotices", require("./routes/userNoticeRoutes"));
+app.use("/api/Apilog", require("./routes/apiLogRoutes"));
 
 // -------------------------
 // ERROR HANDLING SAFETY NET
